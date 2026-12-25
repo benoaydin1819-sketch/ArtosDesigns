@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #080A09;
+  --color-graphite: #151916;
+  --color-forest: #233D32;
+  --color-sage: #91A88F;
+  --color-warm-white: #F5F3EE;
+  --color-concrete: #A6AAA5;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080A09;
+    color: #F5F3EE;
+    font-family: "Inter", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080A09;
+    color: #F5F3EE;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom architectural scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080A09;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #233D32;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #91A88F;
+  }
+}
+
+/* Architectural grid overlay texture */
+.arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(145, 168, 143, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(145, 168, 143, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.arch-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(145, 168, 143, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(145, 168, 143, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle film grain */
+.noise-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(245, 243, 238, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Glassmorphism used sparingly */
+.glass-panel {
+  background: rgba(8, 10, 9, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(145, 168, 143, 0.16);
+}
+
+.glass-surface {
+  background: linear-gradient(145deg, rgba(21, 25, 22, 0.76), rgba(8, 10, 9, 0.82));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(145, 168, 143, 0.14);
+}
+
+/* Vertical architectural label */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Custom architectural cursor mode */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor select,
+  body.has-custom-cursor textarea {
+    cursor: none;
+  }
+}
+
+/* Hide scrollbars for horizontal gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle Ken Burns cinematic drift */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
